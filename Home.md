@@ -1,5 +1,5 @@
 
-Libwacom is a library to help implement Wacom tablet settings.  It is intended to be used by client-programs that need model identification. It is already being used by the gnome-settings-daemon and the GNOME 3.4 Control Center Wacom tablet applet. In the future, the [[xf86-input-wacom]] driver may use it as well.
+Libwacom is a library to help implement Wacom tablet settings.  It is intended to be used by client-programs that need model identification. It is already being used by the gnome-settings-daemon and the GNOME 3.4 Control Center Wacom tablet applet. In the future, the [xf86-input-wacom](https://github.com/linuxwacom/xf86-input-wacom) driver may use it as well.
 
 ## Purpose ##
 Libwacom supplies metadata about Wacome tablets including whether or not they are connected to your system, the list of styli it supports, as well as information about the styli themselves.  In the past this information was only available within the drivers (as comments), exported in different ways (sysfs attributes), non-machine readable in public documentation, or, worst of all, hidden in Wacom's internal drivers for OS X or Windows.
@@ -77,17 +77,23 @@ Ring=A
 RingNumModes=4
 </pre>
 
-Submit your [[Submitting Patches|git patch]] to [https://lists.sourceforge.net/lists/listinfo/linuxwacom-devel linuxwacom-devel].
+Submit your git patch to [linuxwacom-devel](https://lists.sourceforge.net/lists/listinfo/linuxwacom-devel).
 
 ## Git Repository and Tar Files ##
+To clone the git repository use: 
+<pre>
+     git clone https://github.com/linuxwacom/libwacom.git
+</pre>
+
+(legacy sourceforge git information)
 The git repository is [https://sourceforge.net/p/linuxwacom/libwacom/ci/master/tree/ located here].
 To clone the git repository use:  git clone git://git.code.sf.net/p/linuxwacom/libwacom
 The tar files are [http://sourceforge.net/projects/linuxwacom/files/libwacom/ located here].
 
 ## Maintainer ##
-Bastien Nocera is the current libwacom maintainer.
+Peter Hutterer is the current libwacom maintainer. Bastien Nocera is the original maintainer.
 
-Please do not send email regarding bugs or feature requests to the maintainer. Use the [[mailing lists]] instead.
+Please do not send email regarding bugs or feature requests to the maintainer. Use the [mailing lists](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support) instead.
 
 ## Dependencies ##
 
