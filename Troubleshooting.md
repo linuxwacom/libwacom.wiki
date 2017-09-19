@@ -12,6 +12,7 @@ This command may give an error:
  (libwacom-list-local-devices:2595): libwacom-CRITICAL **: Duplicate match of 'usb:056a:00d0' on device 'Wacom Bamboo Touch (2FG)'.
 </code>
 
+
 If you get this error you need to delete the following files which shipped with your distro from an earlier version of libwacom: 
 
 <pre>
