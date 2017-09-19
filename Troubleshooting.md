@@ -8,7 +8,6 @@ You can check the installation with
 This command may give an error:
 
 <code>
- $ libwacom-list-local-devices 
  (libwacom-list-local-devices:2595): libwacom-CRITICAL **: Duplicate match of 'usb:056a:00d0' on device 'Wacom Bamboo Touch (2FG)'.
 </code>
 
