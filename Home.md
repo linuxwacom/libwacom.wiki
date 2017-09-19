@@ -14,6 +14,23 @@ After knowing what each tablet has to offer, a way to match the definitions to X
 
 There are also a few debugging applications, such as list-wacom in gnome-settings-daemon, to show the attached GsdWacomDevices, or test-wacom in gnome-control-center, to test the display of tablets not available to you.
 
+## Git Repository and Tar Files ##
+To clone the git repository use: 
+<pre>
+     git clone https://github.com/linuxwacom/libwacom.git
+</pre>
+
+(legacy sourceforge git information)
+The git repository is [https://sourceforge.net/p/linuxwacom/libwacom/ci/master/tree/ located here].
+To clone the git repository use:  git clone git://git.code.sf.net/p/linuxwacom/libwacom
+The tar files are [http://sourceforge.net/projects/linuxwacom/files/libwacom/ located here].
+
+## Maintainer ##
+Peter Hutterer is the current libwacom maintainer. Bastien Nocera is the original maintainer.
+
+Please do not send email regarding bugs or feature requests to the maintainer. Use the [mailing lists](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support) instead.
+
+
 ## Dependencies ##
 
 Before building from git with ./autogen.sh, install the dependencies:
@@ -71,4 +88,6 @@ or
 <code>
  sudo cp -r /home/<path>/linuxwacom-libwacom/data/* /usr/share/libwacom/
 </code>
+
+
 
