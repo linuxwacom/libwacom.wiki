@@ -21,9 +21,11 @@ To clone the git repository use:
 </pre>
 
 (legacy sourceforge git information)
+<pre>
 The git repository is [https://sourceforge.net/p/linuxwacom/libwacom/ci/master/tree/ located here].
 To clone the git repository use:  git clone git://git.code.sf.net/p/linuxwacom/libwacom
 The tar files are [http://sourceforge.net/projects/linuxwacom/files/libwacom/ located here].
+</pre>
 
 ## Maintainer ##
 Peter Hutterer is the current libwacom maintainer. Bastien Nocera is the original maintainer.
