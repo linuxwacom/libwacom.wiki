@@ -1,4 +1,4 @@
-(from the <pre>README</pre>)
+(from the <code>README</code>)
 
 If you are updating libwacom to support a new device, the device should also be added to the udev rule to ensure all required properties are set. 
 
