@@ -1,10 +1,10 @@
-(from the README)
+(from the <pre>README</pre>)
 
 If you are updating libwacom to support a new device, the device should also be added to the udev rule to ensure all required properties are set. 
 
 When building from source generate an updated ruleset with tools/generate-udev-rules after adding the tablet description files.
 
-When updating an installed version of libwacom, add it manually to the existing ruleset (/lib/udev/rules.d/65-libwacom.rules). Copy a similar device and change the PID to match the PID from the device (for example 0357 below). Obtain the PID from the lsusb command in a terminal. 
+When updating an installed version of libwacom, add it manually to the existing ruleset (<code>/lib/udev/rules.d/65-libwacom.rules</code>). Copy a similar device and change the PID to match the PID from the device (for example 0357 below). Obtain the PID from the lsusb command in a terminal. 
 
 <pre>
 # Wacom Intuos Pro 2 M <br>
