@@ -10,7 +10,7 @@ This section describes how to do a new libwacom release.
 0. Push to the remote: <code>git push origin master</code> and for the tag <code>git push origin libwacom-VERSION</code>
 0. Scp the tarball to sourceforge. [[DealingWithSourceforge|Create a shell]] and then run <code>scp libwacom-VERSION.tar.bz2 USER@shell.sourceforge.net:/home/frs/project/linuxwacom/libwacom</code>
 0. Generate the git shortlog with <code>git log --no-merges libwacom-0.4..libwacom-0.5 | git shortlog</code>, then add the NEWS section you added above.
-0. **Sign off the email** and send it to the [[Mailing lists | linuxwacom-announce list]]
+0. **Sign off the email** and send it to the [mailing lists](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support)
 0. Close all Sourceforge and Github bugs that were fixed in this release by setting the status to "closed-fixed" and posting the following message: "Fix available in libwacom <version>"
 
 Note that it may take a while until the uploaded tarballs are available through the download links.
