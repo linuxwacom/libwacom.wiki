@@ -1,5 +1,5 @@
 ## libwacom ##
-This section describes how to do a new [[libwacom]] release.  
+This section describes how to do a new libwacom release.  
 
 0. Update <code>NEWS</code> with an outline of changes since the last version
 0. Change LIBWACOM_LT_VERSION according to the directions in configure.ac
