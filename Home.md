@@ -39,19 +39,15 @@ Before building from git with ./autogen.sh, install the dependencies:
 
 On Ubuntu:
 
-<code>
-
-sudo apt-get build-dep libwacom 
+<code>sudo apt-get build-dep libwacom </code>
 
 or 
 
-sudo apt-get install libgudev-1.0-dev libxml++2.6-dev
-</code>
+<code>sudo apt-get install libgudev-1.0-dev libxml++2.6-dev</code>
 
 On Fedora:
 
-<code>
-sudo yum-builddep libwacom </code>
+<code>sudo yum-builddep libwacom </code>
 
 <b>or</b>
 
@@ -63,33 +59,30 @@ On Centos 6:
 
 ## Building ##
 
-Depending on your system, you may find it helpful to use these commands
+Depending on your system, you may find it helpful to use these commands.
 
-<code>
-./autogen.sh --prefix=/usr --libdir=/lib64 <br>
-make<br>
-sudo make install<br>
-</code>
+<pre>
+./autogen.sh --prefix=/usr --libdir=/lib64
+make
+sudo make install
+</pre>
 
 On Ubuntu 16.04 instead use:
 
-<code>
-./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu/<br>
-</code>
-
+<pre>
+./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu/
+</pre>
 for the first command in the above block.
 
-##Data Files##
+## Data Files ##
 
 After building, copy the libwacom data files in to /usr/share/libwacom:
 
-<code>
- sudo cp -r /home/<path>/libwacom/data/* /usr/share/libwacom/
-</code>
+<code>sudo cp -r /home/<path>/libwacom/data/* /usr/share/libwacom/</code>
+
 or
-<code>
- sudo cp -r /home/<path>/linuxwacom-libwacom/data/* /usr/share/libwacom/
-</code>
+
+<code>sudo cp -r /home/<path>/linuxwacom-libwacom/data/* /usr/share/libwacom/ </code>
 
 
 
