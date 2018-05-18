@@ -8,7 +8,7 @@ This section describes how to do a new libwacom release.
 0. Run <code> make distcheck </code>. Verify the name of the tarball (libwacom-VERSION.tar.bz2).
 0. Tag the module: <code>git tag -m "libwacom VERSION" -s libwacom-VERSION </code>
 0. Push to the remote: <code>git push origin master</code> and for the tag <code>git push origin libwacom-VERSION</code>
-0. Use the release.sh script to copy the tarball to github.
+0. Use the release.sh script to copy the tarball to github. <code> ./release.sh --github github_username:github_token . </code>. See the other release procedures at linuxwacom's github for more information about the github token.
 0. Add the NEWS section you added above to the .announce email.
 0. **Sign off the email** and send it to the [mailing lists](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support)
 0. Close all Sourceforge and Github bugs that were fixed in this release by setting the status to "closed-fixed" and posting the following message: "Fix available in libwacom <version>"
