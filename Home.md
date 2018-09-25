@@ -71,11 +71,11 @@ for the first command in the above block.
 
 After building, copy the libwacom data files in to /usr/share/libwacom:
 
-<code>sudo cp -r /home/<path>/libwacom/data/* /usr/share/libwacom/</code>
+<code>sudo cp -r /home/\<path\>/libwacom/data/* /usr/share/libwacom/</code>
 
 or
 
-<code>sudo cp -r /home/<path>/linuxwacom-libwacom/data/* /usr/share/libwacom/ </code>
+<code>sudo cp -r /home/\<path\>/linuxwacom-libwacom/data/* /usr/share/libwacom/ </code>
 
 
 
