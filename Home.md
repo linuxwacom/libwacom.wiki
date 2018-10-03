@@ -69,13 +69,8 @@ for the first command in the above block.
 
 ## Data Files ##
 
-After building, copy the libwacom data files in to /usr/share/libwacom:
-
+During `make install`, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. For local testing of new data files, you can just copy the data file(s) directly into the directory:
 <code>sudo cp -r /home/\<path\>/libwacom/data/* /usr/share/libwacom/</code>
-
-or
-
-<code>sudo cp -r /home/\<path\>/linuxwacom-libwacom/data/* /usr/share/libwacom/ </code>
 
 
 
