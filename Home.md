@@ -32,11 +32,11 @@ Before building from git with ./autogen.sh, install the dependencies:
 
 On Ubuntu:
 
-<code>sudo apt-get build-dep libwacom </code>
+<code>sudo apt-get install build-essentials && sudo apt-get build-dep libwacom </code>
 
 or 
 
-<code>sudo apt-get install libgudev-1.0-dev libxml++2.6-dev</code>
+<code>sudo apt-get install build-essentials libgudev-1.0-dev libxml++2.6-dev</code>
 
 On Fedora:
 
