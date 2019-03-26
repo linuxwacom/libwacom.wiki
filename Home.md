@@ -30,7 +30,9 @@ Please do not send email regarding bugs or feature requests to the maintainer. U
 
 Before building from git with ./autogen.sh, install the dependencies:
 
-On Ubuntu:
+**On Ubuntu:**
+
+First open the "Software & Updates" program and ensure the "Source code" box is enabled in the "Ubuntu Software" tab. Close the window and tell it to reload the software list if prompted. Next, install the dependencies by running:
 
 <code>sudo apt-get install build-essential && sudo apt-get build-dep libwacom </code>
 
@@ -38,15 +40,15 @@ or
 
 <code>sudo apt-get install build-essential libgudev-1.0-dev libxml++2.6-dev</code>
 
-On Fedora:
+**On Fedora:**
 
 <code>sudo yum-builddep libwacom </code>
 
-<b>or</b>
+or
 
 <code> sudo dnf builddep libwacom </code>
 
-On Centos 6:
+**On Centos 6:**
 
 <code> sudo yum install libgudev1-devel </code>
 
