@@ -69,6 +69,24 @@ On Ubuntu 16.04 instead use:
 </pre>
 for the first command in the above block.
 
+In case you run into this error while building on Ubuntu 16.04 
+
+```
+Makefile.am: error: Libtool library used but 'LIBTOOL' is undefined
+Makefile.am:   The usual way to define 'LIBTOOL' is to add 'LT_INIT'
+Makefile.am:   to 'configure.ac' and run 'aclocal' and 'autoconf' again.
+Makefile.am:   If 'LT_INIT' is in 'configure.ac', make sure
+Makefile.am:   its definition is in aclocal's search path.
+```
+
+execute this 
+
+```
+sudo apt-get install libtool
+```
+
+and then reattempt the build.
+
 ## Data Files ##
 
 During `make install`, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. For local testing of new data files, you can just copy the data file(s) directly into the directory:
