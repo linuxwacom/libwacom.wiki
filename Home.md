@@ -89,7 +89,13 @@ and then reattempt the build.
 
 ## Data Files ##
 
-During `make install`, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. For local testing of new data files, you can just copy the data file(s) directly into the directory:
+During `make install`, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. If data files have already been installed by a distribution-supplied package, there may be duplicates that prevent libwacom from working properly. To check if duplicates exist and are causing problems, run the following and ensure it does not print out an error about a "duplicate match":
+```
+libwacom-list-local-devices
+```
+If a duplicate match is found, you will need to read the Troubleshooting article's section on [[duplicate matches|Troubleshooting#duplicate-matches]].
+
+For local testing of new data files, you can just copy the data file(s) directly into the directory and check for duplicates as described above.
 ```
 sudo cp -r /home/<path>/libwacom/data/* /usr/share/libwacom/
 ```
