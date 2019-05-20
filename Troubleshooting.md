@@ -5,8 +5,8 @@ Follow the steps below if your tablet works but does not show up in the GNOME Co
 Run this command to check whether your device is detected by libwacom.
 
 The output of this command should include all connected devices, e.g.
-<pre>
- $ libwacom-list-local-devices
+```
+$ libwacom-list-local-devices
 [Device]
 Name=Wacom Serial Tablet WACf004
 DeviceMatch=serial:0000:0000;
@@ -26,7 +26,7 @@ TouchSwitch=false
 StatusLEDs=
 NumStrips=0
 Buttons=0
-</pre>
+```
 
 If the device is not found but works otherwise, you will need to add a [tablet data file](https://github.com/linuxwacom/libwacom/blob/master/data/) for your device. The easiest approach is to search for an existing data file that is of a similar model and copy+modify that file. The most important lines are `Name` and `DeviceMatch`. Both need to be correct and must match the device (use `evtest` or `evemu-record` to get the required information from the device).
 
@@ -42,8 +42,8 @@ If the `your-model-name.tablet` file already exists but `libwacom-list-local-dev
 ### Duplicate matches
 
 The command may complain about duplicate matches, e.g.
-<code>
+```
  (libwacom-list-local-devices:2595): libwacom-CRITICAL **: Duplicate match of 'usb:056a:00d0' on device 'Wacom Bamboo Touch (2FG)'.
-</code>
+```
 
 If you get this error you need to find the duplicate match in the `/usr/share/libwacom` data directory. grep for the match string (e.g. `usb:056a:00d0`) and identify which files include the string. If two files provided by libwacom include the same string, please file an [issue](https://github.com/linuxwacom/libwacom/issues). If you edited a new file for your local tablet with the same match string, please consider adding your device match to existing file.
