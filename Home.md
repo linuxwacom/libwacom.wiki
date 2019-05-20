@@ -2,7 +2,7 @@
 Libwacom is a library to help implement Wacom tablet settings.  It is intended to be used by client-programs that need model identification. It is already being used by the gnome-settings-daemon and the GNOME 3.4 Control Center Wacom tablet applet. In the future, the [xf86-input-wacom](https://github.com/linuxwacom/xf86-input-wacom) driver may use it as well.
 
 ## Purpose ##
-Libwacom supplies metadata about Wacome tablets including whether or not they are connected to your system, the list of styli it supports, as well as information about the styli themselves.  In the past this information was only available within the drivers (as comments), exported in different ways (sysfs attributes), non-machine readable in public documentation, or, worst of all, hidden in Wacom's internal drivers for OS X or Windows.
+Libwacom supplies metadata about Wacom tablets including whether or not they are connected to your system, the list of styli it supports, as well as information about the styli themselves.  In the past this information was only available within the drivers (as comments), exported in different ways (sysfs attributes), non-machine readable in public documentation, or, worst of all, hidden in Wacom's internal drivers for OS X or Windows.
 
 For example the Wacom tablet applet UI uses information exported by libwacom such as:
 * whether the tablet is built-in (Cintiq or tablet PC) or external
