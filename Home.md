@@ -16,9 +16,9 @@ There are also a few debugging applications, such as list-wacom in gnome-setting
 
 ## Git Repository and Tar Files ##
 To clone the git repository use: 
-<pre>
-     git clone https://github.com/linuxwacom/libwacom.git
-</pre>
+```
+git clone https://github.com/linuxwacom/libwacom.git
+```
 
 ## Maintainer ##
 Peter Hutterer is the current libwacom maintainer. Bastien Nocera is the original maintainer.
@@ -33,40 +33,40 @@ Before building from git with ./autogen.sh, install the dependencies:
 **On Ubuntu:**
 
 First open the "Software & Updates" program and ensure the "Source code" box is enabled in the "Ubuntu Software" tab. Close the window and tell it to reload the software list if prompted. Next, install the dependencies by running:
-
-<code>sudo apt-get install build-essential && sudo apt-get build-dep libwacom </code>
-
+```
+sudo apt-get install build-essential && sudo apt-get build-dep libwacom
+```
 or 
-
-<code>sudo apt-get install build-essential libgudev-1.0-dev libxml++2.6-dev</code>
-
+```
+sudo apt-get install build-essential libgudev-1.0-dev libxml++2.6-dev
+```
 **On Fedora:**
-
-<code>sudo yum-builddep libwacom </code>
-
+```
+sudo yum-builddep libwacom
+```
 or
-
-<code> sudo dnf builddep libwacom </code>
-
+```
+sudo dnf builddep libwacom
+```
 **On Centos 6:**
-
-<code> sudo yum install libgudev1-devel </code>
-
+```
+sudo yum install libgudev1-devel
+```
 ## Building ##
 
 Depending on your system, you may find it helpful to use these commands.
 
-<pre>
+```
 ./autogen.sh --prefix=/usr --libdir=/lib64
 make
 sudo make install
-</pre>
+```
 
 On Ubuntu 16.04 instead use:
 
-<pre>
+```
 ./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu/
-</pre>
+```
 for the first command in the above block.
 
 In case you run into this error while building on Ubuntu 16.04 
@@ -90,7 +90,6 @@ and then reattempt the build.
 ## Data Files ##
 
 During `make install`, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. For local testing of new data files, you can just copy the data file(s) directly into the directory:
-<code>sudo cp -r /home/\<path\>/libwacom/data/* /usr/share/libwacom/</code>
-
-
-
+```
+sudo cp -r /home/<path>/libwacom/data/* /usr/share/libwacom/
+```
