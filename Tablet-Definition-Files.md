@@ -60,4 +60,4 @@ Ring=A
 RingNumModes=4
 </pre>
 
-Submit your git patch to [linuxwacom-devel](https://lists.sourceforge.net/lists/listinfo/linuxwacom-devel).
+Submit your patch as a pull request on Github.
