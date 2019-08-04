@@ -1,4 +1,6 @@
-Follow the steps below if your tablet works but does not show up in the GNOME Control Center. If the tablet does not work, then the issue is either in [the kernel](https://github.com/linuxwacom/input-wacom) or in [the xf86-input-wacom driver](https://github.com/linuxwacom/xf86-input-wacom).
+Follow the steps below if your tablet works but does not show up in the GNOME Control Center. 
+
+**If the tablet does not work, then the issue is either in [the kernel](https://github.com/linuxwacom/input-wacom) or in [the xf86-input-wacom driver](https://github.com/linuxwacom/xf86-input-wacom).**
 
 ## libwacom-list-local-devices
 
