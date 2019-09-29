@@ -54,6 +54,22 @@ sudo yum install libgudev1-devel
 ```
 ## Building ##
 
+libwacom currently supports autotools and the more modern meson build system. As user it doesn't really matter which one of the two you pick.
+
+### Building with meson ###
+
+Meson requires a build directory to be specified, here we use `builddir`. This directory can be removed at any time, it merely contains all the build artifacts.
+
+```
+meson builddir
+ninja -C builddir
+sudo ninja -C builddir install
+```
+
+To re-build simply run the `ninja` commands above. Removing the `builddir` is safe but you'll have to run `meson` to re-generate it.
+
+### Building with autotools ###
+
 Depending on your system, you may find it helpful to use these commands.
 
 ```
