@@ -2,7 +2,7 @@ If you have a Wacom tablet and it is not yet in `libwacom/data`, send us a defin
 
 This will assist applications in *configuring* it because they can then access the metadata in libwacom about your device. Note that the libwacom data files do not make the stylus work, this is merely about adding extra information for better configuration.  See the [wacom.example](https://github.com/linuxwacom/libwacom/tree/master/data/wacom.example) file for explanations of the requested data and its format.
 
-The definition file '''intuos4-8x13.tablet''' demonstrates a "completed" one:
+The definition file `intuos4-8x13.tablet` demonstrates a "completed" one:
 <pre>
 # Wacom
 # Intuos4 Large
