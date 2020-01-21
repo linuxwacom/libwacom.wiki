@@ -50,4 +50,8 @@ The command may complain about duplicate matches, e.g.
  (libwacom-list-local-devices:2595): libwacom-CRITICAL **: Duplicate match of 'usb:056a:00d0' on device 'Wacom Bamboo Touch (2FG)'.
 ```
 
-If you get this error you need to find the duplicate match in the `/usr/share/libwacom` data directory. grep for the match string (e.g. `usb:056a:00d0`) and identify which files include the string. If two files provided by libwacom include the same string, please file an [issue](https://github.com/linuxwacom/libwacom/issues). If you edited a new file for your local tablet with the same match string, please consider adding your device match to existing file. If you installed libwacom from source and the duplicate is in a distribution-provided file, you may need to remove it in favor of the libwacom version (but keep a backup copy until you know removing the file has not caused problems).
+If you get this error you need to find the duplicate match in the `/usr/share/libwacom` data directory. grep for the match string (e.g. `usb:056a:00d0`) and identify which files include the string. 
+
+In most cases, this happens when you install libwacom from git over an old version of libwacom that was provided by your distribution. Please remove the system package first before installing libwacom from git.
+
+If two files provided by libwacom include the same string, please file an [issue](https://github.com/linuxwacom/libwacom/issues). If you edited a new file for your local tablet with the same match string, please consider adding your device match to existing file. If you installed libwacom from source and the duplicate is in a distribution-provided file, you may need to remove it in favor of the libwacom version (but keep a backup copy until you know removing the file has not caused problems).
