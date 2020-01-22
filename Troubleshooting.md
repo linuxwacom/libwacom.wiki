@@ -55,3 +55,15 @@ If you get this error you need to find the duplicate match in the `/usr/share/li
 In most cases, this happens when you install libwacom from git over an old version of libwacom that was provided by your distribution. Please remove the system package first before installing libwacom from git.
 
 If two files provided by libwacom include the same string, please file an [issue](https://github.com/linuxwacom/libwacom/issues). If you edited a new file for your local tablet with the same match string, please consider adding your device match to existing file. If you installed libwacom from source and the duplicate is in a distribution-provided file, you may need to remove it in favor of the libwacom version (but keep a backup copy until you know removing the file has not caused problems).
+
+## Special Cases
+The third generation Wacom Intuos received a firmware update to enable Android support. This support was added using the generic HID driver in Android (Android doesn't usually ship with the Wacom driver). This update sees the firmware now "detecting" if it is connected to an Android system. If the tablet thinks it is connected to an Android system, it will show the system a 2d1f Vendor ID (VID), and thus libwacom (and the Control Center) will not recognize the tablet. Unfortunately this detection mechanism will in some cases identify a Linux system as an Android one. To manually put the tablet back into its original mode (056a VID), hold down buttons 1 & 4 for N number of seconds.
+
+A list of devices affected by the 2d1f VID problem:
+
+| Name  | Model Name | VID:PID |
+| ------------- | ------------- |------------- |
+| Wacom Intuos M  | CTL-6100  |056a:0375  |
+| Wacom Intuos BT M  | CTL-6100WL  |056a:0378  |
+| Wacom Intuos S  | CTL-4100  |056a:0374  |
+| Wacom Intuos BT S  |CTL-4100WL  |056a:0376  |
