@@ -1,4 +1,4 @@
-If you have a Wacom tablet and it is not yet in `libwacom/data`, send us a definition file for your tablet.
+If you have a Wacom tablet and it is not yet in `libwacom/data`, send us a definition file for your tablet. 
 
 This will assist applications in *configuring* it because they can then access the metadata in libwacom about your device. Note that the libwacom data files do not make the stylus work, this is merely about adding extra information for better configuration.  See the [wacom.example](https://github.com/linuxwacom/libwacom/tree/master/data/wacom.example) file for explanations of the requested data and its format.
 
@@ -61,5 +61,8 @@ OLEDs=B;C;D;E;F;G;H;I
 Ring=A
 RingNumModes=4
 </pre>
+
+The above is just an example, look at `git log -p data/` for previous patches (e.g. [this commit](https://github.com/linuxwacom/libwacom/commit/c06ddf865607c0b418e88f63e4de2b2d16d6e0b2)) and emulate what they do.
+Most of the time adding support for a tablet is as simple as adding a new fil and listing that file in the `meson.build` file. For devices that already exist in libwacom but have a new VID/PID, adding a new `DeviceMatch` to the existing file is sufficient.
 
 Submit your patch as a [pull request](https://github.com/linuxwacom/libwacom/pulls) on Github.
