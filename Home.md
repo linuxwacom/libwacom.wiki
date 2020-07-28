@@ -36,7 +36,7 @@ First open the "Software & Updates" program and ensure the "Source code" box is 
 ```
 sudo apt-get install build-essential && sudo apt-get build-dep libwacom
 ```
-or 
+If the above command does not work, you may attempt to manually install the build dependencies instead:
 ```
 sudo apt-get install build-essential libgudev-1.0-dev libxml++2.6-dev
 ```
@@ -58,10 +58,10 @@ libwacom currently supports autotools and the more modern meson build system. As
 
 ### Building with meson ###
 
-Meson requires a build directory to be specified, here we use `builddir`. This directory can be removed at any time, it merely contains all the build artifacts.
+Meson requires a build directory to be specified, here we use `builddir`. This directory can be removed at any time, it merely contains all the build artifacts. Navigate into the libwacom source directory and run the following commands:
 
 ```
-meson builddir
+meson builddir --prefix=/usr
 ninja -C builddir
 sudo ninja -C builddir install
 ```
@@ -70,22 +70,30 @@ To re-build simply run the `ninja` commands above. Removing the `builddir` is sa
 
 ### Building with autotools ###
 
-Depending on your system, you may find it helpful to use these commands.
+Depending on your system, you may find it necessary to use this procedure instead of the meson instructions above. Navigate into the libwacom source directory and run the following commands:
 
+**On Fedora, RHEL, CentOS, etc:**
 ```
 ./autogen.sh --prefix=/usr --libdir=/lib64
 make
 sudo make install
 ```
 
-On Ubuntu 16.04 instead use:
-
+**On Ubuntu, Debian, Mint, etc:**
 ```
 ./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu/
+make
+sudo make install
 ```
-for the first command in the above block.
 
-In case you run into this error while building on Ubuntu 16.04 
+**On Arch, Manjaro, etc:**
+```
+./autogen.sh --prefix=/usr
+make
+sudo make install
+```
+
+If you are building on Ubuntu and run into the following error, run `sudo apt-get install libtool` and then reattempt the build.
 
 ```
 Makefile.am: error: Libtool library used but 'LIBTOOL' is undefined
@@ -94,14 +102,6 @@ Makefile.am:   to 'configure.ac' and run 'aclocal' and 'autoconf' again.
 Makefile.am:   If 'LT_INIT' is in 'configure.ac', make sure
 Makefile.am:   its definition is in aclocal's search path.
 ```
-
-execute this 
-
-```
-sudo apt-get install libtool
-```
-
-and then reattempt the build.
 
 ## Data Files ##
 
