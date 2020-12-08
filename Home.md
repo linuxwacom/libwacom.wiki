@@ -1,18 +1,12 @@
-
-Libwacom is a library to help implement Wacom tablet settings.  It is intended to be used by client-programs that need model identification. It is already being used by the gnome-settings-daemon and the GNOME 3.4 Control Center Wacom tablet applet. In the future, the [xf86-input-wacom](https://github.com/linuxwacom/xf86-input-wacom) driver may use it as well.
+**libwacom** is a library to help implement Wacom tablet settings. It is intended to be used by client-programs that need model identification beyond what the kernel provides. It is being used by GNOME's mutter and the GNOME Control Center Wacom tablet applet as well as libinput.
 
 ## Purpose ##
-Libwacom supplies metadata about Wacom tablets including whether or not they are connected to your system, the list of styli it supports, as well as information about the styli themselves.  In the past this information was only available within the drivers (as comments), exported in different ways (sysfs attributes), non-machine readable in public documentation, or, worst of all, hidden in Wacom's internal drivers for OS X or Windows.
+Libwacom supplies metadata about Wacom tablets that is not available from the device itself. This includes information about which styli are supported, whether the tablet can be rotated, whether it's integrated into a screen, etc. This information can then be used to control the tablet itself. For example the Wacom tablet configuration in GNOME uses the information exported by libwacom to
+* map the tablet to a screen if whether the tablet is built-in (Cintiq or tablet PC)
+* allow the tablet to change to left-handed if it is reversible
+* have a per-stylus configuration on all supported styli
 
-For example the Wacom tablet applet UI uses information exported by libwacom such as:
-* whether the tablet is built-in (Cintiq or tablet PC) or external
-* which form factor it has and is it right or left-handed reversible
-* the list of styli it supports
-* for each stylus, its full name, the number of buttons, is there an eraser, what it looks like
-
-After knowing what each tablet has to offer, a way to match the definitions to XInput devices, assign settings per-tablet, and importantly, switch stylus configuration when the user switches stylus was needed. This is done using the new GsdWacomDevice and GsdWacomStylus objects, shared between gnome-settings-daemon (which will apply the configuration) and gnome-control-center (which will set the configuration).
-
-There are also a few debugging applications, such as list-wacom in gnome-settings-daemon, to show the attached GsdWacomDevices, or test-wacom in gnome-control-center, to test the display of tablets not available to you.
+Note that the libwacom itself does not control the behavior of the device, it merely provides information about this device (usually based on a vendor and product ID lookup).
 
 ## Git Repository and Tar Files ##
 To clone the git repository use: 
@@ -21,10 +15,9 @@ git clone https://github.com/linuxwacom/libwacom.git
 ```
 
 ## Maintainer ##
-Peter Hutterer is the current libwacom maintainer. Bastien Nocera is the original maintainer.
+Peter Hutterer is the current libwacom maintainer.
 
-Please do not send email regarding bugs or feature requests to the maintainer. Use the [mailing lists](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support) instead.
-
+Please do not send email regarding bugs or feature requests to the maintainer. Use the [issue tracker](https://github.com/linuxwacom/libwacom/issues) instead.
 
 ## Dependencies ##
 
@@ -40,17 +33,9 @@ If the above command does not work, you may attempt to manually install the buil
 ```
 sudo apt-get install build-essential libgudev-1.0-dev libxml++2.6-dev
 ```
-**On Fedora:**
-```
-sudo yum-builddep libwacom
-```
-or
+**On Fedora or CentOS:**
 ```
 sudo dnf builddep libwacom
-```
-**On Centos 6:**
-```
-sudo yum install libgudev1-devel
 ```
 ## Building ##
 
