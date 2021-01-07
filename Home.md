@@ -1,18 +1,27 @@
-**libwacom** is a library to help implement Wacom tablet settings. It is intended to be used by client-programs that need model identification beyond what the kernel provides. It is being used by GNOME's mutter and the GNOME Control Center Wacom tablet applet as well as libinput.
+**libwacom** is a C library to provide information about tablet devices that is not available through the kernel.  It is currently used by GNOME's mutter, the GNOME Control Center Wacom tablet applet, libinput, and others.
+
+Note that libwacom itself does not control the behavior of the device, it merely provides information about this device (usually based on a vendor and product ID lookup).
 
 ## Purpose ##
-Libwacom supplies metadata about Wacom tablets that is not available from the device itself. This includes information about which styli are supported, whether the tablet can be rotated, whether it's integrated into a screen, etc. This information can then be used to control the tablet itself. For example the Wacom tablet configuration in GNOME uses the information exported by libwacom to
+
+libwacom supplies metadata about tablet devices that is not available from the device itself. This includes information about which styli are supported, whether the tablet can be rotated, whether it's integrated into a screen, etc. This information can then be used to control the tablet itself. 
+
+For example the Wacom tablet configuration in GNOME uses the information exported by libwacom to
 * map the tablet to a screen if whether the tablet is built-in (Cintiq or tablet PC)
 * allow the tablet to change to left-handed if it is reversible
 * have a per-stylus configuration on all supported styli
 
-Note that the libwacom itself does not control the behavior of the device, it merely provides information about this device (usually based on a vendor and product ID lookup).
+libinput uses libwacom to
+* know when to rotate the tablet for left-handed users
+* know which touch devices are on the same physical device as the pen device
 
-## Git Repository and Tar Files ##
+## Git Repository and tarballs ##
+
 To clone the git repository use: 
 ```
 git clone https://github.com/linuxwacom/libwacom.git
 ```
+Released versions of libwacom are available here:  https://github.com/linuxwacom/libwacom/releases
 
 ## Maintainer ##
 Peter Hutterer is the current libwacom maintainer.
@@ -21,7 +30,7 @@ Please do not send email regarding bugs or feature requests to the maintainer. U
 
 ## Dependencies ##
 
-Before building from git with ./autogen.sh, install the dependencies:
+Before building from git with you need to install the dependencies:
 
 **On Ubuntu:**
 
@@ -29,17 +38,19 @@ First open the "Software & Updates" program and ensure the "Source code" box is 
 ```
 sudo apt-get install build-essential && sudo apt-get build-dep libwacom
 ```
-If the above command does not work, you may attempt to manually install the build dependencies instead:
-```
-sudo apt-get install build-essential libgudev-1.0-dev libxml++2.6-dev
-```
+
 **On Fedora or CentOS:**
 ```
 sudo dnf builddep libwacom
 ```
+
+**On other distributions:**
+
+Check the [CI script](https://github.com/linuxwacom/libwacom/blob/master/.github/workflows/main.yml) for a list of build dependencies. Package names are usually similar across distributions, install those packages with your package manager and then proceed to build libwacom itself.
+
 ## Building ##
 
-libwacom currently supports autotools and the more modern meson build system. As user it doesn't really matter which one of the two you pick.
+libwacom currently supports autotools and the more modern meson build system. We recommend building with meson but it doesn't really matter which one of the two you pick.
 
 ### Building with meson ###
 
@@ -52,6 +63,8 @@ sudo ninja -C builddir install
 ```
 
 To re-build simply run the `ninja` commands above. Removing the `builddir` is safe but you'll have to run `meson` to re-generate it.
+
+To uninstall, run `sudo ninja -C builddir uninstall` and **re-install the distribution-provided libwacom package** to ensure all files are in place.
 
 ### Building with autotools ###
 
@@ -78,7 +91,7 @@ make
 sudo make install
 ```
 
-If you are building on Ubuntu and run into the following error, run `sudo apt-get install libtool` and then reattempt the build.
+If you run into the following error, install the `libtool` package through your packaging manager.
 
 ```
 Makefile.am: error: Libtool library used but 'LIBTOOL' is undefined
@@ -88,9 +101,12 @@ Makefile.am:   If 'LT_INIT' is in 'configure.ac', make sure
 Makefile.am:   its definition is in aclocal's search path.
 ```
 
+To uninstall, run `sudo make uninstall` and **re-install the distribution-provided libwacom package** to ensure all files are in place.
+
+
 ## Data Files ##
 
-During `make install`, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. If data files have already been installed by a distribution-supplied package, there may be duplicates that prevent libwacom from working properly. To check if duplicates exist and are causing problems, run the following and ensure it does not print out an error about a "duplicate match":
+During `make install`, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. If data files have already been installed by a distribution-supplied package with a different name, there may be duplicates that prevent libwacom from working properly. To check if duplicates exist and are causing problems, run the following and ensure it does not print out an error about a "duplicate match":
 ```
 libwacom-list-local-devices
 ```
