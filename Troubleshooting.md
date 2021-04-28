@@ -4,6 +4,20 @@ Follow the steps below if your tablet works but does not show up in the GNOME Co
 
 This is not a libwacom issue, it's either in [the kernel](https://github.com/linuxwacom/input-wacom) or in [the xf86-input-wacom driver](https://github.com/linuxwacom/xf86-input-wacom). libwacom is a glorified database for information that the kernel device does not provide (e.g. whether it is integrated into the screen or not). libwacom has no effect on whether the device works or not.
 
+## libwacom-list-devices
+
+Run this command to see all devices currently supported by libwacom.
+```
+$ libwacom-list-devices
+devices:
+- { bus: 'usb',       vid: '0x04f3', pid: '0x2072', name: 'ELAN 2072' }
+- { bus: 'usb',       vid: '0x056a', pid: '0x0010', name: 'Wacom Graphire' }
+- { bus: 'usb',       vid: '0x056a', pid: '0x0011', name: 'Wacom Graphire2 4x5' }
+- { bus: 'usb',       vid: '0x056a', pid: '0x0012', name: 'Wacom Graphire2 5x7' }
+...
+```
+The output of the file is YAML, use tools like `yq` to search for or print specific information.
+
 ## libwacom-list-local-devices
 
 Run this command to check whether your device is detected by libwacom.
