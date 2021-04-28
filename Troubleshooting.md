@@ -11,25 +11,15 @@ Run this command to check whether your device is detected by libwacom.
 The output of this command should include all connected devices, e.g.
 ```
 $ libwacom-list-local-devices
-[Device]
-Name=Wacom Serial Tablet WACf004
-DeviceMatch=serial:0000:0000;
-Class=ISDV4
-Width=0
-Height=0
-IntegratedIn=Display;System;
-Styli=0xfffff;0xffffe;
-
-[Features]
-Reversible=false
-Stylus=true
-Ring=false
-Ring2=false
-Touch=false
-TouchSwitch=false
-StatusLEDs=
-NumStrips=0
-Buttons=0
+devices:
+- name: 'Wacom Intuos Pro M'
+  bus: 'usb'
+  vid: '0x056a'
+  pid: '0x0357'
+  nodes: 
+  - /dev/input/event24
+  - /dev/input/event23
+  - /dev/input/event22
 ```
 
 If the device is not found but works otherwise, you will need to add a [tablet data file](https://github.com/linuxwacom/libwacom/blob/master/data/) for your device. The easiest approach is to search for an existing data file that is of a similar model and copy+modify that file. The most important lines are `Name` and `DeviceMatch`. Both need to be correct and must match the device (use `evtest` or `evemu-record` to get the required information from the device).
