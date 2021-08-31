@@ -69,3 +69,10 @@ A list of devices affected by the 2d1f VID problem:
 | Wacom Intuos BT M  | CTL-6100WL  |056a:0378  |
 | Wacom Intuos S  | CTL-4100  |056a:0374  |
 | Wacom Intuos BT S  |CTL-4100WL  |056a:0376  |
+
+This detection occurs due to a signal sent by the fwupd package. If you are sure that you have no other packages or hardware that depends on it, you can disable it using the following commands:
+```
+sudo systemctl stop fwupd.service
+sudo systemctl disable fwupd.service
+sudo systemctl mask fwupd.service
+```
