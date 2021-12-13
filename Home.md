@@ -68,6 +68,8 @@ To uninstall, run `sudo ninja -C builddir uninstall` and **re-install the distri
 
 ### Building with autotools ###
 
+**autotools support has been removed in git master and only works for libwacom versions pre 2.0**
+
 Depending on your system, you may find it necessary to use this procedure instead of the meson instructions above. Navigate into the libwacom source directory and run the following commands:
 
 **On Fedora, RHEL, CentOS, etc:**
