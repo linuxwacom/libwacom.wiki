@@ -1,6 +1,8 @@
 ## libwacom ##
 This section describes how to do a new libwacom release.  It assumes your `meson` build directory is `builddir/`.
 
+**Run this from a "clean" directory. If you have stale autotools files in your directory, this may result in weird errors**
+
 0. Update `NEWS` with an outline of changes since the last version
 0. Change `meson.build` to reflect the new version number and commit: <code>git commit -sm "libwacom VERSION" meson.build NEWS </code>. You ''must not'' have uncommitted changes when releasing a new version.
 0. Run <code>sudo meson test -C builddir --no-rebuild</code> to run all tests, including those requiring root. The `--no-rebuild` flag prevents rebuilding the code and having permission errors later.
