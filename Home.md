@@ -42,6 +42,7 @@ sudo apt-get install build-essential && sudo apt-get build-dep libwacom
 **On Fedora or CentOS:**
 ```
 sudo dnf builddep libwacom pytest
+pip install libevdev
 ```
 
 **On other distributions:**
