@@ -1,6 +1,6 @@
 ## libwacom-list-devices
 
-Run this command to see all devices currently supported by libwacom.
+Run this command to see all devices currently supported by the libwacom currently installed on your system.
 ```
 $ libwacom-list-devices
 devices:
