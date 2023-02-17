@@ -14,4 +14,4 @@ ATTRS{name}=="* Pad", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="056a", ENV{ID_MODE
 
 </pre>
 
-You can check if your device was added properly in the rules by libwacom-list-local-devices.
+You can check if your device was added properly in the rules with libwacom-list-local-devices.
