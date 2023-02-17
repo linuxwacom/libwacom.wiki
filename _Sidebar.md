@@ -1,6 +1,6 @@
 * **Users**
   * [[Home]]
-  * [[List devices]]
+  * [[Check device support]]
   * [[Troubleshooting]]
   * [[Udev Rules]]
   * [[Building]]
