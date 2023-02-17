@@ -1,4 +1,4 @@
-This will assist applications in *configuring* it because they can then access the metadata in libwacom about your device. Note that the libwacom data files do not make the stylus work, this is merely about adding extra information for better configuration.  See the [wacom.example](https://github.com/linuxwacom/libwacom/tree/master/data/wacom.example) file for explanations of the requested data and its format.
+The tablet definition file helps applications *configure* your device because the application can access metadata about your device in libwacom. Note that the libwacom data files do not make the stylus work, this is merely about adding extra information for better configuration.  See the [wacom.example](https://github.com/linuxwacom/libwacom/tree/master/data/wacom.example) file for explanations of the requested data and its format.
 
 The first step to a new tablet data file is to gather information about the device with the  [`sysinfo.sh` script](https://github.com/linuxwacom/wacom-hid-descriptors).
 
