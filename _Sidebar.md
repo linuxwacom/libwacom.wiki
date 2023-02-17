@@ -5,6 +5,7 @@
 
 * **Adding New Devices**
   * [[Tablet Definition Files]]
+  * [[Gathering Sysinfo]]
 
 * **Developers**
   * [[Making Releases]]
