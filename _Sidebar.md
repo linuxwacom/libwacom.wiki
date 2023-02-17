@@ -1,9 +1,9 @@
 * **Users**
   * [[Home]]
-  * [[Building]]
+  * [[List devices]]
   * [[Troubleshooting]]
   * [[Udev Rules]]
-  * [[List devices]]
+  * [[Building]]
 
 * **Adding New Devices**
   * [[Tablet Definition Files]]
