@@ -3,6 +3,7 @@
   * [[Building]]
   * [[Troubleshooting]]
   * [[Udev Rules]]
+  * [[List devices]]
 
 * **Adding New Devices**
   * [[Tablet Definition Files]]
