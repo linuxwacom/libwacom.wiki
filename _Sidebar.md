@@ -1,6 +1,10 @@
-# Sidebar
+* **Users**
 * [[Home]]
-* [[Making Releases]]
-* [[Tablet Definition Files]]
 * [[Troubleshooting]]
 * [[Udev Rules]]
+
+* **Adding New Devices**
+* * [[Tablet Definition Files]]
+
+* **Developers**
+* [[Making Releases]]
