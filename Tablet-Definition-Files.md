@@ -1,4 +1,4 @@
-If you have a Wacom tablet and it is not yet in `libwacom/data`, send us a definition file for your tablet. 
+ To add support for a new tablet, libwacom will need a tablet definition file for the device. Tablet definition files are located in `libwacom/data`. Definition files are added to this library by creating new .tablet files (using an existing file as a template). 
 
 ## Example tablet file
 
