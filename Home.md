@@ -15,3 +15,8 @@ libinput uses libwacom to
 * know when to rotate the tablet for left-handed users
 * know which touch devices are on the same physical device as the pen device
 
+## Maintainer ##
+Peter Hutterer is the current libwacom maintainer.
+
+Please do not send email regarding bugs or feature requests to the maintainer. Use the [issue tracker](https://github.com/linuxwacom/libwacom/issues) instead.
+
