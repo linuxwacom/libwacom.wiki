@@ -5,7 +5,7 @@
 
 * **Adding New Devices**
   * [[Tablet Definition Files]]
-  * [[Gathering Sysinfo]]
+  * [[wacom-hid-descriptors repository]]
 
 * **Developers**
   * [[Making Releases]]
