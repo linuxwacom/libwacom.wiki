@@ -1,3 +1,5 @@
+# Gathering sysinfo
+
 It will be helpful to have your device in the [wacom-hid-descriptors repository](https://github.com/linuxwacom/wacom-hid-descriptors) before adding data files for it to libwacom.
 
 The tablet definition file helps applications *configure* your device because the application can access metadata about your device in libwacom. Note that the libwacom data files do not make the stylus work, this is merely about adding extra information for better configuration.  See the [wacom.example](https://github.com/linuxwacom/libwacom/tree/master/data/wacom.example) file for explanations of the requested data and its format.
