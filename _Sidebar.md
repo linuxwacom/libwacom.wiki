@@ -1,5 +1,6 @@
 * **Users**
   * [[Home]]
+  * [[Building]]
   * [[Troubleshooting]]
   * [[Udev Rules]]
 
