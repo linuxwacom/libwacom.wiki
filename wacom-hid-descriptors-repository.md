@@ -1,4 +1,4 @@
-# Gathering sysinfo
+### Gathering sysinfo
 
 It will be helpful to have your device in the [wacom-hid-descriptors repository](https://github.com/linuxwacom/wacom-hid-descriptors) before adding data files for it to libwacom.
 
