@@ -6,7 +6,7 @@ This is not a libwacom issue, it's either in [the kernel](https://github.com/lin
 
 ## Error handling
 
-### A .tablet file already exists, but my device isn't found
+### A <code>.tablet</code> file already exists, but my device isn't found
 
 If the `your-model-name.tablet` file already exists but `libwacom-list-local-devices` does not show your device it is most likely missing the `DeviceMatch` for your device. Identify your match string (using `evtest` or `evemu-record`) and add the string to the semicolon-separated list. 
 
