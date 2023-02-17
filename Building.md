@@ -6,11 +6,6 @@ git clone https://github.com/linuxwacom/libwacom.git
 ```
 Released versions of libwacom are available here:  https://github.com/linuxwacom/libwacom/releases
 
-## Maintainer ##
-Peter Hutterer is the current libwacom maintainer.
-
-Please do not send email regarding bugs or feature requests to the maintainer. Use the [issue tracker](https://github.com/linuxwacom/libwacom/issues) instead.
-
 ## Dependencies ##
 
 Before building from git with you need to install the dependencies:
