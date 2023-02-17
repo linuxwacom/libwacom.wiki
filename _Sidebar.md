@@ -1,3 +1,4 @@
+# Sidebar
 * [[Home]]
 * [[Making Releases]]
 * [[Tablet Definition Files]]
