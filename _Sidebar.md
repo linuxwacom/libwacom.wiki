@@ -1,10 +1,10 @@
 * **Users**
-* [[Home]]
-* [[Troubleshooting]]
-* [[Udev Rules]]
+  * [[Home]]
+  * [[Troubleshooting]]
+  * [[Udev Rules]]
 
 * **Adding New Devices**
-* * [[Tablet Definition Files]]
+  * [[Tablet Definition Files]]
 
 * **Developers**
-* [[Making Releases]]
+  * [[Making Releases]]
