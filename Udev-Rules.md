@@ -1,5 +1,3 @@
-(from the <code>README</code>)
-
 If you are updating libwacom to support a new device, the device should also be added to the udev rule to ensure all required properties are set. 
 
 When building from source generate an updated ruleset with tools/generate-udev-rules after adding the tablet description files.
@@ -13,5 +11,7 @@ ATTRS{name}=="* Finger", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="056a", ENV{ID_M
 ATTRS{name}=="* Pad", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="056a", ENV{ID_MODEL_ID}=="'''0357'''",  ENV{ID_INPUT_TABLET_PAD}="1"
 
 </pre>
+
+The information here is (from the <code>README</code>).
 
 You can check if your device was added properly in the rules with libwacom-list-local-devices.
