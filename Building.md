@@ -45,49 +45,9 @@ To re-build simply run the `ninja` commands above. Removing the `builddir` is sa
 
 To uninstall, run `sudo ninja -C builddir uninstall` and **re-install the distribution-provided libwacom package** to ensure all files are in place.
 
-### Building with autotools ###
-
-**autotools support has been removed in git master and only works for libwacom versions pre 2.0**
-
-Depending on your system, you may find it necessary to use this procedure instead of the meson instructions above. Navigate into the libwacom source directory and run the following commands:
-
-**On Fedora, RHEL, CentOS, etc:**
-```
-./autogen.sh --prefix=/usr --libdir=/lib64
-make
-sudo make install
-```
-
-**On Ubuntu, Debian, Mint, etc:**
-```
-./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu/
-make
-sudo make install
-```
-
-**On Arch, Manjaro, etc:**
-```
-./autogen.sh --prefix=/usr
-make
-sudo make install
-```
-
-If you run into the following error, install the `libtool` package through your packaging manager.
-
-```
-Makefile.am: error: Libtool library used but 'LIBTOOL' is undefined
-Makefile.am:   The usual way to define 'LIBTOOL' is to add 'LT_INIT'
-Makefile.am:   to 'configure.ac' and run 'aclocal' and 'autoconf' again.
-Makefile.am:   If 'LT_INIT' is in 'configure.ac', make sure
-Makefile.am:   its definition is in aclocal's search path.
-```
-
-To uninstall, run `sudo make uninstall` and **re-install the distribution-provided libwacom package** to ensure all files are in place.
-
-
 ## Data Files ##
 
-During `make install`, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. If data files have already been installed by a distribution-supplied package with a different name, there may be duplicates that prevent libwacom from working properly. To check if duplicates exist and are causing problems, run the following and ensure it does not print out an error about a "duplicate match":
+During install, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. If data files have already been installed by a distribution-supplied package with a different name, there may be duplicates that prevent libwacom from working properly. To check if duplicates exist and are causing problems, run the following and ensure it does not print out an error about a "duplicate match":
 ```
 libwacom-list-local-devices
 ```
