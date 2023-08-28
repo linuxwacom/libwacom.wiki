@@ -29,19 +29,15 @@ Check the [CI script](https://github.com/linuxwacom/libwacom/blob/master/.github
 
 ## Building ##
 
-libwacom currently supports autotools and the more modern meson build system. We recommend building with meson but it doesn't really matter which one of the two you pick.
-
-### Building with meson ###
-
-Meson requires a build directory to be specified, here we use `builddir`. This directory can be removed at any time, it merely contains all the build artifacts. Navigate into the libwacom source directory and run the following commands:
+libwacom uses the meson build system. Meson requires a build directory to be specified, here we use `builddir`. This directory can be removed at any time, it merely contains all the build artifacts. Navigate into the libwacom source directory and run the following commands:
 
 ```
-meson builddir --prefix=/usr
-ninja -C builddir
-sudo ninja -C builddir install
+meson setup builddir --prefix=/usr
+meson compile -C builddir
+sudo meson install -C builddir
 ```
 
-To re-build simply run the `ninja` commands above. Removing the `builddir` is safe but you'll have to run `meson` to re-generate it.
+To re-build simply run the `meson compile` commands above. Removing the `builddir` is safe but you'll have to run `meson` to re-generate it.
 
 To uninstall, run `sudo ninja -C builddir uninstall` and **re-install the distribution-provided libwacom package** to ensure all files are in place.
 
