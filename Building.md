@@ -49,7 +49,8 @@ libwacom-list-local-devices
 ```
 If a duplicate match is found, you will need to read the Troubleshooting article's section on [[duplicate matches|Troubleshooting#duplicate-matches]].
 
-For local testing of new data files, you can just copy the data file(s) directly into the directory and check for duplicates as described above.
+For local testing of new data files, you can just copy the data file(s) directly into the `/etc/libwacom/ directory and check for duplicates as described above.
 ```
-sudo cp -r /home/<path>/libwacom/data/* /usr/share/libwacom/
+mkdir -p /etc/libwacom
+sudo cp -r /home/<path>/libwacom/data/<the data file>.tablet /etc/libwacom/
 ```
