@@ -33,6 +33,13 @@ Finished. Data available in '/tmp/sysinfo.nFg5aWRPW1.tar.gz'
 
 As shown above, the script collects data about the tablet and attempts to generate a `.tablet` file. The resulting tarball should be submitted to the [wacom-hid-descriptors repository](https://github.com/linuxwacom/wacom-hid-descriptors). Please see the `README` in that repository for more details.
 
-The `.tablet` file *must* contain the name of and a link to the sysinfo tarball uploaded to that repository.
+The `.tablet` file *must* contain the name of and a link to the sysinfo tarball uploaded to that repository in the form
+```
+# SomeCorp
+# PadPad1234-Pro
+#
+# sysinfo.nFg5aWRPW1.tar.gz
+# https://github.com/linuxwacom/wacom-hid-descriptors/issues/1234
+```
 
 If the script fails to auto-generate a `.tablet` file, please check the [existing data files](https://github.com/linuxwacom/libwacom/tree/master/data) for existing files that may be similar to your device. In many cases, it's possible to take a `.tablet` file from a previous version of the device and copy+modify it for your device. See the example below for guidance on the various supported keys.
