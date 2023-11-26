@@ -2,7 +2,13 @@ Follow the steps below if your tablet works but does not show up in the GNOME Co
 
 ## My tablet doesn't work
 
-This is not a libwacom issue, it's either in [the kernel](https://github.com/linuxwacom/input-wacom) or in [the xf86-input-wacom driver](https://github.com/linuxwacom/xf86-input-wacom). libwacom is a glorified database for information that the kernel device does not provide (e.g. whether it is integrated into the screen or not). libwacom has no effect on whether the device works or not.
+This is not a libwacom issue. libwacom is a glorified database for **static** information that the kernel device does not provide (e.g. whether it is integrated into the screen or not). libwacom has no effect on whether the device works or not. It can only inform other components. For example [libinput](https://gitlab.freedesktop.org/libinput/libinput/) uses libwacom to decide whether to expose a left-handed setting.
+
+Your issue is either in [the kernel](https://github.com/linuxwacom/input-wacom) or in [the xf86-input-wacom driver](https://github.com/linuxwacom/xf86-input-wacom). If you are running under Wayland, the issue may be in [libinput](https://gitlab.freedesktop.org/libinput/libinput/) or your desktop environment, typically it's compositor (e.g. GNOME's [mutter](https://gitlab.gnome.org/GNOME/mutter/) or [gnome-shell](https://gitlab.gnome.org/GNOME/gnome-shell/))
+
+A good attempt at debugging is the [libinput debug-events](https://wayland.freedesktop.org/libinput/doc/latest/tools.html) tool. If that shows events and those events look correct, the kernel works fine and the issue is in the upper layers of the stack.
+
+
 
 ## Error handling
 
