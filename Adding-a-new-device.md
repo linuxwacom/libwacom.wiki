@@ -2,9 +2,11 @@ There are a number of steps involved in adding a new device and it all comes dow
 - an issue with the sysinfo must be filed in the [wacom-hid-descriptors repository](https://github.com/linuxwacom/wacom-hid-descriptors)
 - a `.tablet` file must be added to libwacom (via a [pull request](https://github.com/linuxwacom/libwacom/pulls))
 
-Note that libwacom does not affect whether the device works and `.tablet` files contain static information about the device. Thus you can add a `.tablet` file to libwacom before the device is even supported.
+Note that **libwacom does not affect whether the device works** and `.tablet` files contain static information about the device. Thus you can add a `.tablet` file to libwacom before the device is even supported. However, doing so won't make your tablet work, see [[Troubleshooting]].
 
 But before you do anything: [check if your device is supported](https://github.com/linuxwacom/libwacom/wiki/Check-device-support).
+
+
 # What is a `.tablet` file?
 
 
