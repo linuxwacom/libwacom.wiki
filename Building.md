@@ -27,6 +27,24 @@ pip install libevdev
 
 Check the [CI script](https://github.com/linuxwacom/libwacom/blob/master/.github/workflows/main.yml) for a list of build dependencies. Package names are usually similar across distributions, install those packages with your package manager and then proceed to build libwacom itself.
 
+## Uninstall Existing libwacom Packages on Your System
+
+Your system most likely has a libwacom installed out of box. Since the data format and file names may change between versions, installing on top of an existing libwacom would corrupt or duplicate the tablet's data files. Please uninstall the libwacom packages on your system before moving to the next step.
+
+**On Ubuntu:**
+
+Find the installed libwacom packages and uninstall them:
+```
+apt list --installed | grep libwacom
+sudo apt remove "add the packages listed from above command"
+```
+
+**On Fedora or CentOS:**
+```
+yum list installed | grep libwacom
+sudo yum remove "add the packages listed from above command"
+```
+
 ## Building ##
 
 libwacom uses the meson build system. Meson requires a build directory to be specified, here we use `builddir`. This directory can be removed at any time, it merely contains all the build artifacts. Navigate into the libwacom source directory and run the following commands:
