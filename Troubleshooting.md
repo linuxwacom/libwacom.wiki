@@ -14,8 +14,10 @@ A good attempt at debugging is the [libinput debug-events](https://wayland.freed
 
 ### A <code>.tablet</code> file already exists, but my device isn't found
 
-If the `your-model-name.tablet` file already exists but `libwacom-list-local-devices` does not show your device it is most likely missing the `DeviceMatch` for your device. Identify your match string (using `evtest` or `evemu-record`) and add the string to the semicolon-separated list. 
+If the `your-model-name.tablet` file already exists but `libwacom-list-local-devices` does not show your device it is most likely missing the `DeviceMatch` for your device. Identify your match string (using `evtest` or `evemu-record`) and add the string to the semicolon-separated list.
 
+Note: libwacom version 1.12 and later changed the DeviceMatch format to usb|056a|0018 from DeviceMatch=usb:056a:0018. If you manually backport a newer .tablet file, please make sure the DeviceMatch format is in-sync with your version of the libwacom .tablet files.
+ 
 ### Duplicate matches
 
 The command may complain about duplicate matches, e.g.
