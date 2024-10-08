@@ -2,7 +2,7 @@
 
 ## Example tablet file
 
-The definition file `intuos4-8x13.tablet` demonstrates a "completed" one:
+The definition file `wacom-intuos4-8x13.tablet` demonstrates a "completed" one:
 <pre>
 # Wacom
 # Intuos4 Large
