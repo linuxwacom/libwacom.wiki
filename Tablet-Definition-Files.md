@@ -1,4 +1,6 @@
- To add support for a new tablet, libwacom will need a tablet definition file for the device. .svg files illustrating the ExpressKey layout of the tablet may be necessary as well. These files are located in `libwacom/data`. The files are added to this library by creating new .tablet files (using an existing file as a template) and creating a pull request that includes the files. 
+To add support for a new tablet, libwacom will need a tablet definition file for the device. .svg files illustrating the ExpressKey layout of the tablet may be necessary as well. These files are located in `libwacom/data`. The files are added to this library by creating new .tablet files (using an existing file as a template) and creating a pull request that includes the files. 
+
+For descriptions and usage for definition keys, see `data/wacom.example`.
 
 ## Example tablet file
 
