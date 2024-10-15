@@ -62,7 +62,7 @@ The `.tablet` file *must* contain the name of and a link to the sysinfo tarball 
 
 If the script fails to auto-generate a `.tablet` file, please check the [existing data files](https://github.com/linuxwacom/libwacom/tree/master/data) for existing files that may be similar to your device. In many cases, it's possible to take a `.tablet` file from a previous version of the device and copy+modify it for your device. See the example below for guidance on the various supported keys.
 
-To test the file copy it into `/usr/share/libwacom/` and then [check if your device is supported](https://github.com/linuxwacom/libwacom/wiki/Check-device-support). If the tablet file is correct your device should now show up both in the device list and (if plugged in and supported by the kernel) as locally supported device.
+You can test the `.tablet` file with your system libwacom, by copying it to `/etc/libwacom/`. If this directory does not exist yet, you can create it. It's recommended to use this directory over `/usr/share/libwacom` to prevent messing with the existing `.tablet` files installed by your distribution. Then [check if your device is supported](https://github.com/linuxwacom/libwacom/wiki/Check-device-support). If the tablet file is correct your device should now show up both in the device list and (if plugged in and supported by the kernel) as locally supported device.
 
 # Submitting the new `.tablet` file to libwacom
 
