@@ -4,6 +4,7 @@
   * [[Troubleshooting]]
   * [[Udev Rules]]
   * [[Building]]
+  * [[Support for Huion devices]]
 
 * **Adding New Devices**
   * [[Tablet Definition Files]]
