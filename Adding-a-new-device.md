@@ -60,7 +60,7 @@ The `.tablet` file *must* contain the name of and a link to the sysinfo tarball 
 # https://github.com/linuxwacom/wacom-hid-descriptors/issues/1234
 ```
 
-If the script fails to auto-generate a `.tablet` file, please check the [existing data files](https://github.com/linuxwacom/libwacom/tree/master/data) for existing files that may be similar to your device. In many cases, it's possible to take a `.tablet` file from a previous version of the device and copy+modify it for your device. See the example below for guidance on the various supported keys.
+If the script fails to auto-generate a `.tablet` file, please check the [existing data files](https://github.com/linuxwacom/libwacom/tree/master/data) for existing files that may be similar to your device. In many cases, it's possible to take a `.tablet` file from a previous version of the device and copy+modify it for your device. See the example below or `data/wacom.example` file for guidance on the various supported keys. Width and heigth is described in inches (https://github.com/linuxwacom/libwacom/issues/864).
 
 Copy the `.tablet` file into `/etc/libwacom` and run the `libwacom-update-db` tool. (If this directory does not exist yet, you can create it.) It's recommended to use this directory over `/usr/share/libwacom` to prevent messing with the existing `.tablet` files installed by your distribution. Make sure to copy the tablet's .svg layout file to `/etc/libwacom/layouts`.
 
