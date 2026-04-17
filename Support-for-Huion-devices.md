@@ -1,64 +1,101 @@
-Devices from Huion and Gaomon are supported but with a few conditions outlined on this page. Note that Gaomon tablets are just re-branded Huion devices, they both use the vendor ID `0x256c` so for the remainder of the page we will only refer to Huion.
+Devices from Huion, Gaomon, and some other vendors use UCLogic-based
+hardware. These are supported by libwacom but have some quirks compared to
+Wacom devices, mostly around device identification. Note that Gaomon tablets
+are rebranded Huion hardware and use the same vendor ID (`0x256c`), so this
+page applies to both.
 
-# Firmware mode vs. vendor mode
+## Firmware mode vs vendor mode
 
-Most Huion devices export three HID devices: 
-- the first node is a "proprietary" vendor device
-- the second node is a tablet pen device
-- the third node is a keyboard device 
+Most Huion devices expose three HID interfaces when plugged in: a
+vendor-specific device, a pen device, and a keyboard device.
 
-In the default firmware mode the vendor HID device will not send any events, pen events will be sent through the pen device and the pad buttons will emulate keyboard events through the keyboard node (e.g. Ctrl+C or simply Space). The [hid-recorder](https://github.com/hidutils/hid-recorder) tool can be used to show the various events.
+In the default firmware mode, pen events come through the pen device and pad
+buttons are emulated as keyboard shortcuts (things like Ctrl+C or just
+Space). This works but means the pad buttons can't be individually configured
+-- they're just keyboard keys.  The vendor device does not send events at all.
 
-By reading a "hidden" USB string descriptor we can switch the device into vendor mode. Doing so sends all events (pen and buttons) through the vendor device. Importantly, the pad buttons are sent as normal buttons instead of keyboard shortcuts. Once that is done we only need to teach the kernel how the vendor protocol works - this is done either with the hid-uclogic driver of udev-hid-bpf, see below.
+By reading a hidden USB string descriptor, the device can be switched into
+vendor mode. In vendor mode, all events (pen and buttons) go through the
+vendor device, and the pad buttons are reported as proper tablet buttons
+instead of keyboard shortcuts. The kernel then needs a driver that
+understands the vendor protocol.
 
-# Identifying Huion devices
+There are two approaches to handling this:
 
-libwacom uses the `DeviceMatch` line in the corresponding `.tablet` file to distinguish devices. A match typically looks like this:
+The `hid-uclogic` kernel driver handles the switch and the protocol
+translation. It has been doing this for many years and supports a wide range
+of devices. However, it has been deprecated in favor of the approach below.
+
+[udev-hid-bpf](https://gitlab.freedesktop.org/libevdev/udev-hid-bpf/) uses
+eBPF programs to replace the HID report descriptors so the kernel can
+interpret the vendor protocol. It works with the generic `hid-generic`
+kernel driver. The companion tool
+[huion-switcher](https://github.com/whot/huion-switcher) handles the mode
+switch and exposes the firmware string.
+
+The recommended setup is to install both udev-hid-bpf and huion-switcher.
+When the device is plugged in, the sequence is: huion-switcher reads the
+firmware string and switches to vendor mode; udev captures the firmware
+string; udev-hid-bpf loads the appropriate eBPF program; the kernel can now
+interpret the events through the standard hid-generic driver.
+
+## Identifying Huion devices
+
+The main complication with Huion devices is that the vendor reuses USB
+product IDs across different tablet models. The known shared product IDs
+are `006d`, `006e`, `006f`, and `0064` -- each of these is used by many
+different tablets. A simple `DeviceMatch=usb|256c|006d` would match a dozen
+different devices.
+
+There are three levels of matching available, from simplest to most
+specific:
+
+For devices with a unique product ID, a plain bus/vid/pid match is enough:
 ```
-# A usb device with vendor id 056a and product id 0303
-DeviceMatch=usb|056a|0303
+DeviceMatch=usb|256c|0191
 ```
-This match does not work on most Huion devices because Huion re-uses product IDs between different devices. libwacom also supports a name string match that can be appended to the `DeviceMatch`:
-```
-DeviceMatch=usb|256c|006e|HUION 420 Pen;usb|256c|006e|HUION 420 Pad
-```
-This works for some devices, e.g. the [Huion 420](https://github.com/linuxwacom/libwacom/blob/master/data/huion-420.tablet). Note that the kernel creates multiple suffixed devices for each physical device (`Pen`, `Pad` and `Finger` if touch is supported) and all must be added to the `DeviceMatch` line.
 
-However, even the name match does not work for devices where both product ID and device name are identical between different devices.
-Those devices we can only distinguish based on the `UNIQ` field contains the device's firmware version prefix. For eample the [Gaomon S620](https://github.com/linuxwacom/libwacom/blob/master/data/gaomon-s620.tablet) does this:
+Where the product ID is shared but the kernel device name differs, the name
+can be added as a fourth field. Note that the kernel creates separate
+suffixed devices for pen, pad, and touch, and all must be listed:
 ```
-#                   | PID|--------- name ---------|-- UNIQ --|
-DeviceMatch=usb|256c|006d|GAOMON Gaomon Tablet Pen|OEM02_T18e;usb|256c|006d|GAOMON Gaomon Tablet Pad|OEM02_T18e;
+DeviceMatch=usb|256c|006d|HUION Huion Tablet_H640P Pen;usb|256c|006d|HUION Huion Tablet_H640P Pad
 ```
-Uniq matching was added in libwacom 2.12 (June 2024). To check the `UNIQ` field on your device run this command against your device's event node:
+
+When even the device name is identical between different models, the UNIQ
+field can distinguish them. UNIQ is a firmware version prefix that is unique
+per device model. It can be appended as a fifth field (with the name left
+empty if needed):
+```
+DeviceMatch=usb|256c|006d||OEM02_T18e
+```
+
+or with both name and UNIQ:
+```
+DeviceMatch=usb|256c|006d|GAOMON Gaomon Tablet Pen|OEM02_T18e;usb|256c|006d|GAOMON Gaomon Tablet Pad|OEM02_T18e
+```
+
+## Checking the UNIQ field
+
+UNIQ matching requires libwacom 2.12 or later (June 2024). To find the UNIQ
+value for your device:
 ```
 $ udevadm info /sys/class/input/event20 | grep UNIQ
 E: UNIQ=OEM02_T18e_20191130
 ```
-Note that the UNIQ value may have a date suffixed - libwacom's DeviceMatch only needs to contain the date-less prefix.
 
-# Kernel hid-uclogic support for UNIQ
+Replace `event20` with your device's actual event node. The raw UNIQ value
+may have a date suffix (the `_20191130` part) -- libwacom strips that
+automatically, so only the prefix (`OEM02_T18e`) goes in the `DeviceMatch`.
 
-The `hid-uclogic` driver switches the tablet into vendor mode and provides the kernel with a HID report descriptor on how to interpret the vendor packages. Support for setting the `UNIQ` field is available as of kernel v6.10 (kernel commit `a721b1423b049323d0987700ff125b46208046f9`). This however is available in the `hid-uclogic` driver only. For devices that are handled by the hid-uclogic driver this field will be set and libwacom will detect the device automatically. To check if you device is handled by this driver run:
+## Where UNIQ comes from
+
+For devices using the `hid-uclogic` kernel driver, the UNIQ field is set by
+the driver as of kernel v6.10. You can check which driver your device uses:
 ```
 $ udevadm info /sys/class/input/event20/device/device | grep DRIVER
 DRIVER=hid_uclogic
 ```
-Replace the event node number (`event20`) to match one of the event nodes for your device.
 
-Note that using `hid-uclogic` for Huion devices has been deprecated in favour of using udev-hid-bpf, see below.
-
-# udev-hid-bpf (with huion-switcher)
-
-[udev-hid-bpf](https://gitlab.freedesktop.org/libevdev/udev-hid-bpf/) is a new (v6.3+) approach on implementing tablet drivers for Huion devices. It uses eBPF programs to replace the HID report descriptors so the kernel knows how to interpret the vendor packages. Unlike the hid-uclogic kernel driver such a eBPF program can also change the default firmware mode packages and thus change the emulated keyboard events back into normal tablet buttons. It can work in both firmware mode and vendor mode.
-
-Currently an eBPF program loaded via udev-hid-bpf requires some other tool to switch into vendor mode - this tool is [huion-switcher](https://github.com/whot/huion-switcher). However, as external tool huion-switcher cannot set the `UNIQ` field on the device directly, it must be triggered by a udev rule.
-
-We recommend installing huion-switcher and udev-hid-bpf which enables this sequence on device plug:
-- udev calls huion-switcher which reads and prints the firmware string and switches to vendor mode
-- udev captures the firmware string and copies it into the `UNIQ` udev property
-- udev triggers udev-hid-bpf
-- udev-hid-bpf loads the corresponding eBPF file for this device which replaces the HID report descriptor for the device
-- the default hid-generic kernel driver can now interpret the events as they are coming from the device
-
-At some later point when libwacom is invoked it can also read the `UNIQ` udev property and thus has access to the firmware matching in the `.tablet` file.
+For devices using udev-hid-bpf with huion-switcher, the UNIQ value is read
+by huion-switcher and set as a udev property via a udev rule.

@@ -1,49 +1,101 @@
-Follow the steps below if your tablet works but does not show up in the GNOME Control Center. 
+## My tablet doesn't work at all
 
-## My tablet doesn't work
+This is not a libwacom issue. libwacom is a database of static
+information -- it has no effect on whether your tablet works. It can only
+inform other components about the device's properties (like whether it's
+built into a screen or how many buttons it has).
 
-This is not a libwacom issue. libwacom is a glorified database for **static** information that the kernel device does not provide (e.g. whether it is integrated into the screen or not). libwacom has no effect on whether the device works or not. It can only inform other components. For example [libinput](https://gitlab.freedesktop.org/libinput/libinput/) uses libwacom to decide whether to expose a left-handed setting.
+If pen input, buttons, or touch don't work at all, the problem is elsewhere
+in the stack:
 
-Your issue is either in [the kernel](https://github.com/linuxwacom/input-wacom) or in [the xf86-input-wacom driver](https://github.com/linuxwacom/xf86-input-wacom). If you are running under Wayland, the issue may be in [libinput](https://gitlab.freedesktop.org/libinput/libinput/) or your desktop environment, typically it's compositor (e.g. GNOME's [mutter](https://gitlab.gnome.org/GNOME/mutter/) or [gnome-shell](https://gitlab.gnome.org/GNOME/gnome-shell/))
+For kernel-level issues (the device doesn't show up in
+`/proc/bus/input/devices` or `libinput record` shows no events), the issue is
+in the kernel driver. Wacom devices use the
+[input-wacom](https://github.com/linuxwacom/input-wacom) driver. Huion,
+XP-Pen, Gaomon, and other UCLogic-based devices use the kernel's
+`hid-uclogic` driver or
+[udev-hid-bpf](https://gitlab.freedesktop.org/libevdev/udev-hid-bpf/).
 
-A good attempt at debugging is the [libinput debug-events](https://wayland.freedesktop.org/libinput/doc/latest/tools.html) tool. If that shows events and those events look correct, the kernel works fine and the issue is in the upper layers of the stack.
+If the device works at the kernel level (`libinput record` shows events) but
+not in your desktop session, the problem is in the userspace stack. Under
+Wayland this is typically
+[libinput](https://gitlab.freedesktop.org/libinput/libinput/) or your
+compositor (e.g. GNOME's
+[mutter](https://gitlab.gnome.org/GNOME/mutter/), KDE's KWin). Under X11,
+it is usually the
+[xf86-input-wacom](https://github.com/linuxwacom/xf86-input-wacom) driver.
 
+A good starting point for debugging is `libinput debug-events`. If that tool
+shows pen and button events correctly, the kernel driver is fine and the
+issue is in the compositor or desktop environment.
 
+## My tablet works but doesn't show up in GNOME/KDE settings
 
-## Error handling
+This usually means libwacom doesn't have a `.tablet` file for your device.
+Run `libwacom-list-local-devices` to check -- if your device is missing from
+the output, you need to
+[[add a tablet definition file|Adding a new device]].
 
-### A <code>.tablet</code> file already exists, but my device isn't found
+## A `.tablet` file exists but my device isn't found
 
-If the `your-model-name.tablet` file already exists but `libwacom-list-local-devices` does not show your device it is most likely missing the `DeviceMatch` for your device. Identify your match string (using `evtest` or `evemu-record`) and add the string to the semicolon-separated list.
+If the right `.tablet` file already exists in libwacom but
+`libwacom-list-local-devices` doesn't show your device, the most likely
+cause is that the file is missing a `DeviceMatch` entry for your specific
+hardware revision. Different production runs of the same tablet model
+sometimes use different USB product IDs.
 
-**Note**: libwacom version 1.12 and later changed the DeviceMatch format to usb|056a|0018 from DeviceMatch=usb:056a:0018. If you manually backport a newer .tablet file, please make sure the DeviceMatch format is in-sync with your version of the libwacom .tablet files.
- 
-### Duplicate matches
+Find your device's bus type, vendor ID, and product ID (using `lsusb` or
+`/proc/bus/input/devices`) and compare against the `DeviceMatch` line in the
+`.tablet` file. If your IDs aren't listed, add them as a new
+semicolon-separated entry.
 
-The command may complain about duplicate matches, e.g.
+## Duplicate matches
+
+If `libwacom-list-local-devices` complains about duplicate matches, two
+different `.tablet` files contain the same `DeviceMatch` entry. This
+typically happens when you install libwacom from source on top of a
+distribution-provided version with different filenames.
+
+To fix it, search for the duplicated match string in `/usr/share/libwacom/`:
 ```
- (libwacom-list-local-devices:2595): libwacom-CRITICAL **: Duplicate match of 'usb:056a:00d0' on device 'Wacom Bamboo Touch (2FG)'.
+$ grep -r "056a|00d0" /usr/share/libwacom/
 ```
 
-If you get this error you need to find the duplicate match in the `/usr/share/libwacom` data directory. grep for the match string (e.g. `usb:056a:00d0`) and identify which files include the string. Run `ls -l` to determine which file is newest and delete any older versions.
+Identify which file is outdated and remove it. If both files are shipped by
+libwacom itself (rather than one being a leftover from an old distro
+package), please file an
+[issue](https://github.com/linuxwacom/libwacom/issues).
 
-In most cases, duplicate matches happen when you install libwacom from source over an old version that was provided by your distribution. If two files provided by libwacom include the same string, however, please file an [issue](https://github.com/linuxwacom/libwacom/issues). If you edited a new file for your local tablet with the same match string, please consider adding your device match to existing file. If you installed libwacom from source and the duplicate is in a distribution-provided file, you may need to remove it in favor of the libwacom version (but keep a backup copy until you know removing the file has not caused problems).
+If you're testing custom tablet files in `/etc/libwacom/`, make sure the
+filename matches the one in `/usr/share/libwacom/` -- files in
+`/etc/libwacom/` override files in `/usr/share/libwacom/` by filename. If
+you use a different filename, both files will be loaded and you'll get
+duplicate matches.
 
-## Special Cases
-The third generation Wacom Intuos received a firmware update to enable Android support. This support was added using the generic HID driver in Android (Android doesn't usually ship with the Wacom driver). This update sees the firmware now "detecting" if it is connected to an Android system. If the tablet thinks it is connected to an Android system, it will show the system a 2d1f Vendor ID (VID), and thus libwacom (and the Control Center) will not recognize the tablet. Unfortunately this detection mechanism will in some cases identify a Linux system as an Android one. To manually put the tablet back into its original mode (056a VID), hold down buttons 1 & 4 for N number of seconds.
+## Wacom Intuos showing wrong vendor ID (2d1f)
 
-A list of devices affected by the 2d1f VID problem:
+Some third-generation Wacom Intuos tablets received a firmware update for
+Android compatibility. The tablet tries to detect whether it's connected to
+an Android system, and if it thinks it is, it presents itself with vendor ID
+`2d1f` instead of the normal `056a`. This misdetection can be triggered by
+the `fwupd` service on Linux.
 
-| Name  | Model Name | VID:PID |
-| ------------- | ------------- |------------- |
-| Wacom Intuos M  | CTL-6100  |056a:0375  |
-| Wacom Intuos BT M  | CTL-6100WL  |056a:0378  |
-| Wacom Intuos S  | CTL-4100  |056a:0374  |
-| Wacom Intuos BT S  |CTL-4100WL  |056a:0376  |
+The affected models are:
 
-This detection occurs due to a signal sent by the fwupd package. If you are sure that you have no other packages or hardware that depends on it, you can disable it using the following commands:
+| Name | Model | Normal VID:PID |
+|---|---|---|
+| Wacom Intuos M | CTL-6100 | 056a:0375 |
+| Wacom Intuos BT M | CTL-6100WL | 056a:0378 |
+| Wacom Intuos S | CTL-4100 | 056a:0374 |
+| Wacom Intuos BT S | CTL-4100WL | 056a:0376 |
+
+To switch the tablet back to its normal mode, hold down buttons 1 and 4
+simultaneously for several seconds.
+
+If the problem keeps recurring, it's being triggered by fwupd. You can
+disable it if nothing else on your system depends on it:
 ```
-sudo systemctl stop fwupd.service
-sudo systemctl disable fwupd.service
-sudo systemctl mask fwupd.service
+$ sudo systemctl stop fwupd.service
+$ sudo systemctl disable fwupd.service
+$ sudo systemctl mask fwupd.service
 ```

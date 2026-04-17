@@ -1,22 +1,10 @@
-## libwacom-list-devices
+The main tool for checking whether libwacom recognizes your tablet is
+`libwacom-list-local-devices`. This scans for connected tablets and looks
+them up in the libwacom database.
 
-Run this command to see all devices currently supported by the libwacom currently installed on your system.
-```
-$ libwacom-list-devices
-devices:
-- { bus: 'usb',       vid: '0x04f3', pid: '0x2072', name: 'ELAN 2072' }
-- { bus: 'usb',       vid: '0x056a', pid: '0x0010', name: 'Wacom Graphire' }
-- { bus: 'usb',       vid: '0x056a', pid: '0x0011', name: 'Wacom Graphire2 4x5' }
-- { bus: 'usb',       vid: '0x056a', pid: '0x0012', name: 'Wacom Graphire2 5x7' }
-...
-```
-The output of the file is YAML, use tools like `yq` to search for or print specific information.
+## Checking connected devices
 
-## libwacom-list-local-devices
-
-Run this command to check whether your device is detected by libwacom.
-
-The output of this command should include all connected devices, e.g.
+Run the following with your tablet plugged in:
 ```
 $ libwacom-list-local-devices
 devices:
@@ -24,13 +12,45 @@ devices:
   bus: 'usb'
   vid: '0x056a'
   pid: '0x0357'
-  nodes: 
+  nodes:
   - /dev/input/event24
   - /dev/input/event23
   - /dev/input/event22
 ```
 
-If the device is not found but works otherwise, you will need to add a [tablet data file](https://github.com/linuxwacom/libwacom/blob/master/data/) for your device. The easiest approach is to search for an existing data file that is of a similar model and copy+modify that file. The most important lines are `Name` and `DeviceMatch`. Both need to be correct and must match the device (use `evtest` or `evemu-record` to get the required information from the device).
+If your device shows up here, libwacom knows about it and everything is
+fine. Note that a single physical tablet typically appears with multiple
+event nodes -- one for the pen, one for the pad buttons, and sometimes one
+for touch.
 
-It is sufficient to add the new `.data` to the installation folder (`/usr/share/libwacom`). If the file is correct, `libwacom-list-local-devices` will show the device. If so, please add the file to the git tree and submit a [pull request](https://github.com/linuxwacom/libwacom/pulls). If the tablet is one with buttons, please also add the matching [svg file](https://github.com/linuxwacom/libwacom/tree/master/data/layouts).
+If the device does not appear but the tablet works otherwise (you get pen
+movement, for example), then libwacom is missing a tablet definition file
+for your device. See [[Adding a new device]] for instructions on how to
+create one.
 
+## Listing all known devices
+
+To see every device in libwacom's database (not just the ones currently
+connected), use:
+```
+$ libwacom-list-devices
+```
+
+This prints a YAML list of all known tablets with their bus type, vendor ID,
+product ID, and name. You can pipe it through `yq` or `grep` to search for
+specific devices.
+
+## Finding your device's vendor and product ID
+
+If you're trying to figure out what IDs your tablet uses, run:
+```
+$ lsusb
+```
+for USB devices, or look at the kernel's input device list:
+```
+$ cat /proc/bus/input/devices
+```
+
+The vendor and product ID from these commands should match a `DeviceMatch`
+entry in one of libwacom's `.tablet` files. If there's no match, that's why
+libwacom doesn't recognize it.

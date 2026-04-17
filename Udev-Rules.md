@@ -1,18 +1,44 @@
-If you are updating libwacom to support a new device, the device should also be added to the udev rule to ensure all required properties are set. 
+libwacom ships a udev rules file (`65-libwacom.rules`) and a hardware
+database file (`65-libwacom.hwdb`) that together ensure tablet devices are
+properly tagged with udev properties like `ID_INPUT_TABLET=1`. These
+properties are what tells the rest of the system that a given input device
+is a tablet (rather than, say, a mouse or keyboard).
 
-When building from source generate an updated ruleset with tools/generate-udev-rules after adding the tablet description files.
+## How it works
 
-When updating an installed version of libwacom, add it manually to the existing ruleset (<code>/lib/udev/rules.d/65-libwacom.rules</code>). Copy a similar device and change the PID to match the PID from the device (for example 0357 below). Obtain the PID from the lsusb command in a terminal. 
+When a device is plugged in, the udev rules file triggers a lookup in the
+hardware database. The hwdb file is generated from the `.tablet` files at
+build time by the `libwacom-update-db` tool. For each tablet, it creates
+entries that match on the device's bus type, vendor ID, and product ID. The
+matching device then gets tagged with the appropriate properties:
+`ID_INPUT_TABLET=1` for the pen device, `ID_INPUT_TABLET_PAD=1` for the
+pad, `ID_INPUT_TOUCHPAD=1` or `ID_INPUT_TOUCHSCREEN=1` for touch devices,
+and so on.
 
-<pre>
-# Wacom Intuos Pro 2 M <br>
-ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="056a", ENV{ID_MODEL_ID}=="'''0357'''",  ENV{ID_INPUT}="1", ENV{ID_INPUT_JOYSTICK}="", ENV{ID_INPUT_TABLET}="1"
-ATTRS{name}=="* Finger", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="056a", ENV{ID_MODEL_ID}=="'''0357'''",  ENV{ID_INPUT_TOUCHPAD}="1"
-ATTRS{name}=="* Pad", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="056a", ENV{ID_MODEL_ID}=="'''0357'''",  ENV{ID_INPUT_TABLET_PAD}="1"
+The hwdb also explicitly tags keyboard and mouse nodes that share a USB ID
+with a tablet as `ID_INPUT_TABLET=0`. This prevents libinput from treating a
+Huion's keyboard-emulation node as a tablet device.
 
-</pre>
+## Updating the rules for a new device
 
-You can check if your device was added properly in the rules with libwacom-list-local-devices.
+If you're adding a new device by placing a `.tablet` file in
+`/etc/libwacom/`, you also need to update the hwdb so that udev knows about
+the new device. This is what `libwacom-update-db` does:
 
-### Note
-The information on this page is (from the <code>README</code>).
+```
+$ libwacom-update-db /etc/libwacom
+```
+
+The tool generates a file called `66-libwacom.hwdb` (note: number 66, not
+65) and copies it into the udev hwdb directory using sudo. The higher number
+ensures it takes precedence over the distribution-shipped
+`65-libwacom.hwdb`. It then runs `systemd-hwdb update` to rebuild the
+compiled hwdb. After this, unplug and replug your device.
+
+You do not need to manually edit the rules file or the hwdb file.
+
+## Serial devices
+
+Serial Wacom tablets (which use kernel names starting with `WACf` or `FUJ`)
+are handled by a separate set of static rules in the rules file and don't go
+through the hwdb lookup at all.

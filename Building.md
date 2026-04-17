@@ -1,75 +1,83 @@
-## Git Repository and tarballs ##
+## Getting the source
 
-To clone the git repository use: 
+Clone the git repository:
 ```
-git clone https://github.com/linuxwacom/libwacom.git
-```
-Released versions of libwacom are available here:  https://github.com/linuxwacom/libwacom/releases
-
-## Dependencies ##
-
-Before building from the source, you need to install the dependencies:
-
-**On Ubuntu:**
-
-First open the "Software & Updates" program and ensure the "Source code" box is enabled in the "Ubuntu Software" tab. Close the window and tell it to reload the software list if prompted. Next, install the dependencies by running:
-```
-sudo apt-get install build-essential && sudo apt-get build-dep libwacom
+$ git clone https://github.com/linuxwacom/libwacom.git
 ```
 
-**On Fedora or CentOS:**
+Release tarballs are available at
+https://github.com/linuxwacom/libwacom/releases.
+
+## Dependencies
+
+On Ubuntu, enable the "Source code" repository in Software & Updates, then:
 ```
-sudo dnf builddep libwacom pytest
-pip install libevdev
-```
-
-**On other distributions:**
-
-Check the [CI script](https://github.com/linuxwacom/libwacom/blob/master/.github/workflows/main.yml) for a list of build dependencies. Package names are usually similar across distributions, install those packages with your package manager and then proceed to build libwacom itself.
-
-## Uninstall Existing libwacom Packages on Your System
-
-Your system most likely has a libwacom installed out of box. Since the data format and file names may change between versions, installing on top of an existing libwacom would corrupt or duplicate the tablet's data files. Please uninstall the libwacom packages on your system before moving to the next step.
-
-**On Ubuntu:**
-
-Find the installed libwacom packages and uninstall them:
-```
-apt list --installed | grep libwacom
-sudo apt remove "add the packages listed from above command"
+$ sudo apt-get install build-essential && sudo apt-get build-dep libwacom
 ```
 
-**On Fedora or CentOS:**
+On Fedora:
 ```
-yum list installed | grep libwacom
-sudo yum remove "add the packages listed from above command"
-```
-
-## Building ##
-
-libwacom uses the meson build system. Meson requires a build directory to be specified, here we use `builddir`. This directory can be removed at any time, it merely contains all the build artifacts. Navigate into the libwacom source directory and run the following commands:
-
-```
-meson setup builddir --prefix=/usr
-meson compile -C builddir
-sudo meson install -C builddir
+$ sudo dnf builddep libwacom
+$ pip install libevdev pytest
 ```
 
-To re-build simply run the `meson compile` commands above. Removing the `builddir` is safe but you'll have to run `meson` to re-generate it.
+On other distributions, check the
+[CI workflow](https://github.com/linuxwacom/libwacom/blob/master/.github/workflows/main.yml)
+for the list of build dependencies. The key libraries are GLib 2.0,
+libgudev 1.0, and libevdev. The test suite additionally needs Python 3 with
+the `libevdev`, `pyudev`, and `pytest` packages.
 
-To uninstall, run `sudo ninja -C builddir uninstall` and **re-install the distribution-provided libwacom package** to ensure all files are in place.
+## Building
 
-## Data Files ##
-
-During install, the data files are installed into the supplied prefix, usually `/usr/share/libwacom`. If data files have already been installed by a distribution-supplied package with a different name, there may be duplicates that prevent libwacom from working properly. To check if duplicates exist and are causing problems, run the following and ensure it does not print out an error about a "duplicate match":
+libwacom uses the Meson build system:
 ```
-libwacom-list-local-devices
+$ meson setup builddir
+$ meson compile -C builddir
+$ meson test -C builddir
 ```
-If a duplicate match is found, you will need to read the Troubleshooting article's section on [[duplicate matches|Troubleshooting#duplicate-matches]].
 
-For local testing of new data files, you can just copy the data file(s) directly into the `/etc/libwacom/ directory and check for duplicates as described above.
+This builds the library and runs the test suite. The `builddir/` directory
+contains all build artifacts and can be deleted safely at any time.
 
+To install system-wide (if you need to):
 ```
-mkdir -p /etc/libwacom
-sudo cp -r /home/<path>/libwacom/data/<the data file>.tablet /etc/libwacom/
+$ meson setup builddir --prefix=/usr
+$ meson compile -C builddir
+$ sudo meson install -C builddir
 ```
+
+To uninstall, run `sudo ninja -C builddir uninstall` and then reinstall
+your distribution's libwacom package to make sure all the files are back in
+place.
+
+## A note about installing from source
+
+Your distribution almost certainly ships a version of libwacom already.
+Installing from source on top of it can cause problems because the data file
+names may have changed between versions, leading to duplicate `.tablet`
+files and confusing errors.
+
+If you just need to test a new `.tablet` file for a device, you do not need
+to build or install libwacom from source. Copy the file to `/etc/libwacom/`
+and run `libwacom-update-db` instead -- see [[Adding a new device]] for the
+full procedure.
+
+If you do install from source, make sure to uninstall your distribution's
+libwacom packages first to avoid duplicates. On Ubuntu:
+```
+$ apt list --installed | grep libwacom
+$ sudo apt remove <packages from above>
+```
+
+On Fedora:
+```
+$ rpm -qa | grep libwacom
+$ sudo dnf remove <packages from above>
+```
+
+After installing from source, check for duplicate tablet files:
+```
+$ libwacom-list-local-devices
+```
+If this prints warnings about duplicate matches, see
+[[Troubleshooting#duplicate-matches]].
